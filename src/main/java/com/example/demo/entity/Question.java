@@ -25,7 +25,6 @@ public class Question {
    
     @ManyToOne
     @JoinColumn(name = "quiz_id")
-    // This allows the quiz object to be sent via POST, fixing the NULL issue
-    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+    @com.fasterxml.jackson.annotation.JsonBackReference // Better for bi-directional mapping
     private Quiz quiz;
 }

@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -51,9 +52,10 @@ public class QuizController {
     	
     }
 
-//    @DeleteMapping("/{id}")
-//    public String delete(@PathVariable Long id) {
-//        quizService.deleteQuiz(id);
-//        return "Quiz deleted successfully";
-//    }
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_GAMEMASTER')")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        quizService.deleteQuiz(id);
+        return ResponseEntity.ok().body("Quiz deleted successfully");
+    }
 }

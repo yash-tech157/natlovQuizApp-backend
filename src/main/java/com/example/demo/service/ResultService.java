@@ -23,13 +23,13 @@ public class ResultService {
     private QuestionRepository questionRepo;
 
     @Autowired
-    private UserRepository userRepo; // Injected missing repository
+    private UserRepository userRepo; 
 
     @Autowired
-    private QuizRepository quizRepo; // Injected missing repository
+    private QuizRepository quizRepo; 
 
     public Result submitQuiz(Long quizId, Long userId, List<String> userAnswers) {
-        // 1. Re-implement the scoring logic
+     
         List<Question> questions = questionRepo.findByQuizId(quizId);
         int score = 0;
 
@@ -40,19 +40,21 @@ public class ResultService {
             }
         }
 
-        // 2. Initialize and populate the Result entity
+     
         Result result = new Result();
         result.setScore(score);
         result.setTimestamp(LocalDateTime.now());
         
-        // 3. Link User and Quiz entities to fulfill the persistence requirement
         result.setUser(userRepo.findById(userId).orElse(null));
         result.setQuiz(quizRepo.findById(quizId).orElse(null));
         
         return resultRepo.save(result);
     }
-
+    public Optional<Result> getResultById(Long id) {
+        return resultRepo.findById(id);
+    }
+    
     public List<Result> getLeaderboard() {
-        return resultRepo.findTop10ByOrderByScoreDesc(); //
+        return resultRepo.findAllByOrderByScoreDesc();
     }
 }

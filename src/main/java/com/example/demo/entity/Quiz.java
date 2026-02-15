@@ -17,12 +17,12 @@ public class Quiz {
 
     private String title;
     private String description;
-   
-    
-    // Renamed from 'questions' to 'questionCount' to avoid conflict
     private int questionCount; 
 
-    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true) // Updated
     @com.fasterxml.jackson.annotation.JsonManagedReference
-    private List<Question> questionsList; // Renamed for clarity
+    private List<Question> questionsList;
+    
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Result> results;
 }

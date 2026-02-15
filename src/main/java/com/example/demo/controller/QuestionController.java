@@ -34,15 +34,15 @@ public class QuestionController {
     }
 
     // UPDATE - Update a question by ID
-//    @PutMapping("/{id}")
-//    public ResponseEntity<?> updateQuestion(@PathVariable Long id, @RequestBody Question questionDetails) {
-//        try {
-//            Question updatedQuestion = questionService.updateQuestion(id, questionDetails);
-//            return ResponseEntity.ok(updatedQuestion);
-//        } catch (RuntimeException e) {
-//            return ResponseEntity.notFound().build();
-//        }
-//    }
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateQuestion(@PathVariable Long id, @RequestBody Question questionDetails) {
+        try {
+            Question updatedQuestion = questionService.updateQuestion(id, questionDetails);
+            return ResponseEntity.ok(updatedQuestion);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 
     // DELETE - Delete a question by ID
     @DeleteMapping("/{id}")
@@ -53,7 +53,7 @@ public class QuestionController {
     }
     
 
-    // OPTIONAL - Get a single question by ID
+    //  Get a single question by ID
     @GetMapping("/{id}")
     public ResponseEntity<Question> getQuestionById(@PathVariable Long id) {
         try {

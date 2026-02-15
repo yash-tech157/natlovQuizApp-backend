@@ -27,17 +27,6 @@ public OAuth2User loadUser(OAuth2UserRequest userRequest) {
     OAuth2User oAuth2User = super.loadUser(userRequest);
     String email = oAuth2User.getAttribute("email");
     String name = oAuth2User.getAttribute("name");
-
-    // Fix: Save the user if they are not found instead of throwing an error
-//    User user = userRepository.findByEmail(email)
-//            .orElseGet(() -> {
-//                User newUser = new User();
-//                newUser.setEmail(email);
-//                newUser.setName(name);
-//                newUser.setRole(Role.ROLE_PLAYER); // Default role for new users
-//                newUser.setProvider("OAUTH2");
-//                return userRepository.save(newUser);
-//            });
     User user = userRepository.findByEmail(email)
             .orElseGet(() -> {
                 User newUser = new User();

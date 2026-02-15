@@ -29,5 +29,6 @@ public class Result {
 
     @ManyToOne
     @JoinColumn(name = "quiz_id")
+    @com.fasterxml.jackson.annotation.JsonBackReference
     private Quiz quiz;
 }
